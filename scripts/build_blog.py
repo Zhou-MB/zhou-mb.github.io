@@ -50,7 +50,7 @@ def entries(items, prefix='', *, homepage=False):
 
 def archive_page(title, description, url, contents, *, root='', extra_styles=''):
     links = [
-        ('About', 'index.html#about'),
+        ('About', 'index.html'),
         ('News', 'news.html'),
         ('Publications', 'publications.html'),
         ('Blog', 'blog/index.html'),

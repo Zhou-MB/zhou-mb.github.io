@@ -16,6 +16,15 @@
 
 /* Keep navigation right-aligned without the header wordmark. */
 .header-inner nav{margin-left:auto}
+@media (max-width: 700px) {
+  .header-inner nav { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+/* Keep the header aligned whether or not the page needs a scrollbar. */
+html { scrollbar-gutter: stable; }
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }
+}
 
 .teaching-list{list-style:none;margin:0;padding:0}.teaching-list li{margin-bottom:14px}.teaching-list li:last-child{margin-bottom:0}.teaching-list .entry-date{display:inline;margin-bottom:0}.teaching-list li[hidden]{display:none}
 
