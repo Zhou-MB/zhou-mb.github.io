@@ -8,10 +8,10 @@ From this directory, run `python3 -m http.server 8000`, then open http://localho
 
 ## Update content
 
-- Edit `index.html` to update the biography, publications, and news. The initial biography, education, experience, honors, six publications, and dated news are based on the supplied CV. Publication years and complete author lists were not supplied; add them when verified.
+- Edit `index.html` to update the biography, news, and selected publications. Add every paper to `publications.html` and copy the entry to `index.html` if it should also appear on the homepage. Keep each paper's ID the same on both pages so they share the same year, BibTeX, and PDF.
 - Replace `figures/mengbing.jpg` to change the portrait.
 - Edit `style.css` to change the appearance.
-- Add news entries to `#news-list` in `index.html`, each with a `<time datetime="YYYY-MM">` (or `YYYY-MM-DD`). `news.js` sorts entries newest first and shows five by default, with a “View all news” toggle only when more exist. Without JavaScript, all entries remain readable.
+- Add news entries to `#news-list` in `index.html`, each with a `<time datetime="YYYY-MM">` (or `YYYY-MM-DD`). The homepage shows the five latest entries and links to `news.html`. Run `python3 scripts/build_blog.py` to refresh the news archive after editing the list.
 - The academic email is included. Add verified Google Scholar, ORCID, and an updated public CV link when available.
 - The Chinese name 周梦兵 is included as a search alias in metadata; visible content is English.
 
@@ -58,9 +58,8 @@ python3 -m pip install markdown-it-py
 python3 scripts/build_blog.py
 ```
 
-The generator writes both language pages, the archive, the homepage's latest
-three entries, and sitemap URLs. “View all posts” appears only when there are
-more than three entries. Publish the generated HTML and `blog/blog.css` along
-with the updated homepage and sitemap. Readers need no Markdown library or
-client-side rendering; GitHub Pages serves ordinary static HTML. Edit Markdown
-rather than the generated article HTML.
+The generator writes both language pages, the Blog and News archives, the
+homepage's latest three posts, and sitemap URLs. Publish the generated HTML and
+stylesheet files with the updated homepage and sitemap. GitHub Pages serves
+ordinary static HTML. The three archive pages use `archive-search.js` for
+keyword search and filters. Edit Markdown rather than the generated article HTML.

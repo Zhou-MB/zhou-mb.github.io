@@ -18,6 +18,7 @@ def motif():
 
 def entries(items, prefix='', *, homepage=False):
     rows = []
+    heading_tag = 'h3' if homepage else 'h2'
     for p in items:
         url = prefix + p['slug']
         published = date.fromisoformat(p['date']).strftime('%d %b %Y')
@@ -29,25 +30,69 @@ def entries(items, prefix='', *, homepage=False):
         if homepage:
             meta = ''
             below_subtitle = ''
-            right_column = f'''<div class="blog-post-side">
+            card_extra = f'''<div class="blog-post-details">
     {stamp}
     {languages}
   </div>'''
         else:
             meta = f'\n    <div class="blog-post-meta"><span>Research notes</span>{stamp}</div>'
             below_subtitle = languages
-            right_column = motif()
+            card_extra = motif()
         rows.append(f'''<li class="blog-post">
   <div class="blog-post-copy">{meta}
-    <h3><a href="{url}-en.html">{esc(p['title'])}</a></h3>
+    <{heading_tag}><a href="{url}-en.html">{esc(p['title'])}</a></{heading_tag}>
     <p class="blog-subtitle">{esc(p['subtitle'])}</p>{below_subtitle}
   </div>
-  {right_column}
+  {card_extra}
 </li>''')
-    return '<ul class="blog-list">\n' + '\n'.join(rows) + '\n</ul>'
+    searchable = '' if homepage else ' data-search-list'
+    return f'<ul class="blog-list"{searchable}>\n' + '\n'.join(rows) + '\n</ul>'
+
+def archive_page(title, description, url, contents, *, root='', extra_styles=''):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | Mengbing Zhou</title>
+  <meta name="description" content="{description}">
+  <link rel="canonical" href="{BASE}{url}">
+  <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{root}style.css?v={version('style.css')}">
+{extra_styles}  <script src="{root}archive-search.js?v={version('archive-search.js')}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav aria-label="Main navigation">
+        <a href="{root}index.html"><span aria-hidden="true">←</span> Back to homepage</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="page archive-page">
+    <h1>{title}</h1>
+    <form class="archive-search" role="search" aria-label="Search and filter" hidden>
+      <label for="archive-search-input">Search</label>
+      <div class="archive-search-controls">
+        <input id="archive-search-input" type="search" placeholder="Enter keywords" aria-controls="archive-results">
+        <button type="submit" disabled>Add filter</button>
+      </div>
+      <ul class="archive-filters" aria-label="Active filters" hidden></ul>
+      <p class="archive-search-status" role="status"></p>
+    </form>
+    <div id="archive-results" class="section-body">
+{contents}
+    </div>
+  </main>
+  <footer class="site-footer"><div><span>© 2026 Mengbing Zhou</span><a href="#">Back to top <span aria-hidden="true">↑</span></a></div></footer>
+</body>
+</html>
+'''
 
 def page(title, desc, lang, url, content, switch='', alternates='', published=''):
-    back = '← 返回主页' if lang == 'zh-CN' else '← Back to homepage'
+    back = '返回博客' if lang == 'zh-CN' else 'Back to Blog'
+    back_link = f'<a href="index.html"><span aria-hidden="true">←</span> {back}</a>'
     headings = []
     def section_heading(match):
         text = match.group(1)
@@ -84,10 +129,10 @@ def page(title, desc, lang, url, content, switch='', alternates='', published=''
 <body class="blog-page">
 <a class="skip-link" href="#main">{'跳至正文' if lang == 'zh-CN' else 'Skip to content'}</a>
 <main id="main" class="article-page">
-<nav class="article-nav" aria-label="{'文章导航' if lang == 'zh-CN' else 'Article navigation'}"><a href="../index.html#blog">{back}</a>{switch}</nav>
+<nav class="article-nav" aria-label="{'文章导航' if lang == 'zh-CN' else 'Article navigation'}">{back_link}{switch}</nav>
 {hero}
 <div class="article-layout{' has-toc' if toc else ''}">{toc}<article class="article-content">{content}</article></div>
-<div class="article-bottom"><a href="../index.html#blog">{back}</a></div>
+<div class="article-bottom">{back_link}</div>
 </main>
 <footer class="site-footer"><div><span>© 2026 Mengbing Zhou</span></div></footer>
 </body></html>
@@ -110,32 +155,53 @@ for p in posts:
         (ROOT / 'blog' / url).write_text(page(title, desc, lang, url, rendered, switch, alternates, p['date']))
         urls.append('blog/' + url)
 
-archive = entries(posts)
-(ROOT / 'blog/index.html').write_text(page('Blog', 'Notes on research, distributed systems, and AI.', 'en', 'index.html', '<h1>Blog</h1>'+archive))
+blog_styles = f'  <link rel="stylesheet" href="blog.css?v={version("blog/blog.css")}">\n'
+(ROOT / 'blog/index.html').write_text(archive_page(
+    'Blog', 'Notes on research, distributed systems, and AI.', 'blog/index.html',
+    entries(posts), root='../', extra_styles=blog_styles,
+))
 section = f'''<!-- BLOG:START -->
       <section id="blog" class="content-section" aria-labelledby="blog-heading">
         <div class="section-label"><h2 id="blog-heading">Blog</h2></div>
         <div class="section-body">
 {entries(posts[:3], 'blog/', homepage=True)}
-{('<a class="blog-archive-link" href="blog/index.html">View all posts</a>' if len(posts) > 3 else '')}
+          <a class="archive-link" href="blog/index.html">View all posts <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <!-- BLOG:END -->'''
 home = ROOT / 'index.html'
 s = home.read_text()
+news_list = re.search(r'<ul id="news-list" class="news-list">(.*?)</ul>', s, flags=re.S)
+if not news_list:
+    raise ValueError('Could not find the news list in index.html')
+news_entries = re.findall(r'<li>.*?</li>', news_list.group(1), flags=re.S)
+def news_date(entry):
+    stamp = re.search(r'\bdatetime="([^"]+)"', entry)
+    return stamp.group(1) if stamp else ''
+
+news_entries.sort(key=news_date, reverse=True)
+news_contents = '\n'.join(['      <ul class="news-list" data-search-list>',
+                          *(f'        {entry}' for entry in news_entries), '      </ul>'])
+(ROOT / 'news.html').write_text(archive_page('News', 'Research news from Mengbing Zhou.', 'news.html', news_contents))
 if '<!-- BLOG:START -->' in s:
     s = re.sub(r'<!-- BLOG:START -->.*?<!-- BLOG:END -->', lambda _: section, s, flags=re.S)
 else:
     anchor = '    </div>\n    <figure id="research-video"'
     assert anchor in s
     s = s.replace(anchor, '      '+section+'\n'+anchor, 1)
-if '<a href="#blog">Blog</a>' not in s:
-    s = s.replace('<a href="#publications">Publications</a>', '<a href="#publications">Publications</a>\n        <a href="#blog">Blog</a>', 1)
+s = s.replace('<a href="#blog">Blog</a>', '<a href="blog/index.html">Blog</a>')
+if '<a href="blog/index.html">Blog</a>' not in s:
+    s = re.sub(
+        r'(<a href="(?:#publications|publications\.html)">Publications</a>)',
+        r'\1\n        <a href="blog/index.html">Blog</a>',
+        s,
+        count=1,
+    )
 css = f'<link rel="stylesheet" href="blog/blog.css?v={version("blog/blog.css")}">'
 if re.search(r'<link rel="stylesheet" href="blog/blog.css[^\"]*">', s):
     s = re.sub(r'<link rel="stylesheet" href="blog/blog.css[^\"]*">', css, s)
 else:
-    s = s.replace('  <script src="news.js"', '  '+css+'\n  <script src="news.js"', 1)
+    s = re.sub(r'  (?=<script src="news\.js(?:\?v=[a-f0-9]+)?")', '  '+css+'\n  ', s, count=1)
 s = s.replace('Biography, publications, and research news.', 'Biography, publications, research news, and blog posts.')
 home.write_text(s)
 import xml.etree.ElementTree as ET
@@ -144,7 +210,7 @@ ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('', ns)
 tree = ET.parse(sm)
 existing = {n.text for n in tree.findall(f'.//{{{ns}}}loc')}
-for path in ['blog/index.html']+urls:
+for path in ['news.html', 'blog/index.html'] + urls:
     if BASE+path not in existing:
         item = ET.SubElement(tree.getroot(), f'{{{ns}}}url')
         ET.SubElement(item, f'{{{ns}}}loc').text = BASE+path

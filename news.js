@@ -1,14 +1,16 @@
-// Keep entries readable without JavaScript; enhance dated lists with sorting and expansion.
-for (const [selector, moreLabel, lessLabel] of [
-  ['#news-list', 'View all news', 'Show less news'],
-  ['#teaching-list', 'Show more', 'Show less'],
-]) {
+// Sort both homepage lists and keep the news preview to five entries.
+for (const selector of ['#news-list', '#teaching-list']) {
   const list = document.querySelector(selector);
   if (!list) continue;
   const entries = Array.from(list.children);
   const dateOf = (entry) => entry.getAttribute('data-sort-date') || entry.querySelector('time')?.getAttribute('datetime') || '';
   entries.sort((a, b) => dateOf(b).localeCompare(dateOf(a)));
   entries.forEach((entry) => list.append(entry));
+
+  if (selector === '#news-list') {
+    entries.slice(5).forEach((entry) => { entry.hidden = true; });
+    continue;
+  }
 
   if (entries.length > 5) {
     const toggle = document.createElement('button');
@@ -18,7 +20,7 @@ for (const [selector, moreLabel, lessLabel] of [
     let expanded = false;
     const render = () => {
       entries.forEach((entry, index) => { entry.hidden = !expanded && index >= 5; });
-      toggle.textContent = expanded ? lessLabel : moreLabel;
+      toggle.textContent = expanded ? 'Show less' : 'Show more';
       toggle.setAttribute('aria-expanded', String(expanded));
     };
     toggle.addEventListener('click', () => {

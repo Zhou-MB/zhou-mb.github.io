@@ -51,15 +51,9 @@ for (const publicationList of document.querySelectorAll('.publication-list')) {
   );
   papers.forEach((paper) => publicationList.append(paper));
 
-  const pageSize = 5;
-  const initiallyCollapsed = publicationList.getAttribute('data-initial-count') === '0';
-  const initialCount = initiallyCollapsed ? 0 : pageSize;
-  let visibleCount = initialCount;
-  if (initiallyCollapsed) {
-    const heading = document.getElementById(publicationList.getAttribute('aria-labelledby'));
-    if (heading) heading.textContent = `Other Publications (${papers.length})`;
-  }
-  if (papers.length > initialCount) {
+  const pageSize = Number(publicationList.dataset.previewSize);
+  if (pageSize > 0 && papers.length > pageSize) {
+    let visibleCount = pageSize;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'news-toggle publication-more';
@@ -79,9 +73,8 @@ for (const publicationList of document.querySelectorAll('.publication-list')) {
     const render = () => {
       papers.forEach((paper, index) => { paper.hidden = index >= visibleCount; });
       button.hidden = visibleCount >= papers.length;
-      collapse.hidden = visibleCount <= initialCount;
-      button.textContent = visibleCount === 0 ? 'View them' : 'Show more';
-      button.setAttribute('aria-expanded', String(visibleCount > initialCount));
+      collapse.hidden = visibleCount <= pageSize;
+      button.setAttribute('aria-expanded', String(visibleCount > pageSize));
     };
     button.addEventListener('click', () => {
       visibleCount += pageSize;
@@ -89,7 +82,7 @@ for (const publicationList of document.querySelectorAll('.publication-list')) {
       if (button.hidden) collapse.focus({ preventScroll: true });
     });
     collapse.addEventListener('click', () => {
-      visibleCount = Math.max(initialCount, visibleCount - pageSize);
+      visibleCount = Math.max(pageSize, visibleCount - pageSize);
       render();
       if (collapse.hidden) button.focus({ preventScroll: true });
     });

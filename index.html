@@ -13,10 +13,10 @@
   <meta property="og:image" content="https://zhou-mb.github.io/figures/mengbing.jpg">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7f2829e6d0">
-  <link rel="stylesheet" href="blog/blog.css?v=3eb4882ba8">
-  <script src="news.js" defer></script>
-  <script src="publications.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=123e71c58f">
+  <link rel="stylesheet" href="blog/blog.css?v=9da71465de">
+  <script src="news.js?v=5a8dc301d3" defer></script>
+  <script src="publications.js?v=0ab23dfd5b" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,9 +40,9 @@
     <div class="header-inner">
       <nav aria-label="Main navigation">
         <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#blog">Blog</a>
+        <a href="news.html">News</a>
+        <a href="publications.html">Publications</a>
+        <a href="blog/index.html">Blog</a>
       </nav>
     </div>
   </header>
@@ -103,6 +103,7 @@
             <li><time datetime="2025-04">Apr 2025</time><p>One survey paper has been accepted to IEEE Transactions on Services Computing (TSC)!</p></li>
             <li><time datetime="2024-09">Sep 2024</time><p>One paper has been accepted to the IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)!</p></li>
           </ul>
+          <a class="archive-link" href="news.html">View all news <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <section id="publications" class="content-section" aria-labelledby="publications-heading">
@@ -110,7 +111,7 @@
         <div class="section-body">
           <!-- Titles, venues, author positions, and links from the CV. Add full citations when available. -->
           <h3 class="subheading selected-publications-title" id="selected-publications-heading">Selected Publications <span class="selected-star" aria-hidden="true">☆</span></h3>
-          <ol class="publication-list" aria-labelledby="selected-publications-heading">
+          <ol class="publication-list" aria-labelledby="selected-publications-heading" data-preview-size="5">
             <li class="publication" id="batch-ordered-job-store"><h3><a href="https://ieeexplore.ieee.org/abstract/document/11145330" target="_blank" rel="noopener noreferrer">Load Balancing Scheduling for Batch-Ordered Job-Store: Online vs. Offline</a></h3>
               <div class="publication-meta">
                 <span class="publication-badge publication-year" title="Publication year to be added" aria-label="Publication year to be added">Year —</span>
@@ -130,63 +131,7 @@
               </div>
               <pre class="bib-content" id="bib-spark-mpi-survey" hidden><code></code></pre></li>
           </ol>
-          <h3 class="subheading" id="other-publications-heading">Other Publications</h3>
-          <ol class="publication-list" aria-labelledby="other-publications-heading" data-initial-count="0">
-            <li class="publication" id="decentralized-digital-twins"><h3><a href="https://ieeexplore.ieee.org/abstract/document/11659325" target="_blank" rel="noopener noreferrer">(POSTER) Multi-Agent Framework for Decentralized Digital Twins</a></h3>
-              <div class="publication-meta">
-                <span class="publication-badge publication-year" aria-label="Publication year: 2026">2026</span>
-                <span class="publication-badge authorship-badge">First author</span>
-                <button class="publication-badge bib-button" type="button" aria-expanded="false" aria-controls="bib-decentralized-digital-twins" disabled title="BibTeX to be added">Bib</button>
-                <a class="publication-badge pdf-link" role="link" aria-disabled="true" title="PDF to be added">PDF</a>
-                <span class="publication-venue">22nd International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT)</span>
-              </div>
-              <pre class="bib-content" id="bib-decentralized-digital-twins" hidden><code></code></pre></li>
-            <li class="publication" id="multi-agent-faas"><h3><a href="https://ieeexplore.ieee.org/abstract/document/11651941" target="_blank" rel="noopener noreferrer">Multi-Agent Based Time Critical FaaS Scheduling in Edge-Cloud Continuum</a></h3>
-              <div class="publication-meta">
-                <span class="publication-badge publication-year" aria-label="Publication year: 2026">2026</span>
-                <span class="publication-badge authorship-badge">Second author</span>
-                <button class="publication-badge bib-button" type="button" aria-expanded="false" aria-controls="bib-multi-agent-faas" disabled title="BibTeX to be added">Bib</button>
-                <a class="publication-badge pdf-link" role="link" aria-disabled="true" title="PDF to be added">PDF</a>
-                <span class="publication-venue">IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW)</span>
-              </div>
-              <pre class="bib-content" id="bib-multi-agent-faas" hidden><code></code></pre></li>
-            <li class="publication" id="spark-mpi-platform"><h3><a href="https://jcjs.siat.ac.cn/cn/article/doi/10.12146/j.issn.2095-3135.20241203002" target="_blank" rel="noopener noreferrer">Integrated Data Analysis and Processing Platform Based on Spark and MPI</a></h3>
-              <div class="publication-meta">
-                <span class="publication-badge publication-year" title="Publication year to be added" aria-label="Publication year to be added">Year —</span>
-                <span class="publication-badge authorship-badge">First author</span>
-                <button class="publication-badge bib-button" type="button" aria-expanded="false" aria-controls="bib-spark-mpi-platform" disabled title="BibTeX to be added">Bib</button>
-                <a class="publication-badge pdf-link" role="link" aria-disabled="true" title="PDF to be added">PDF</a>
-                <span class="publication-venue">Journal of Integration Technology (in Chinese)</span>
-              </div>
-              <pre class="bib-content" id="bib-spark-mpi-platform" hidden><code></code></pre></li>
-            <li class="publication" id="cloudhive"><h3><a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cpe.70238" target="_blank" rel="noopener noreferrer">Cloudhive: A Cloud-Based Framework for Smart Grid Co-Simulation, Data, and Communication</a></h3>
-              <div class="publication-meta">
-                <span class="publication-badge publication-year" title="Publication year to be added" aria-label="Publication year to be added">Year —</span>
-                <span class="publication-badge authorship-badge">Second author</span>
-                <button class="publication-badge bib-button" type="button" aria-expanded="false" aria-controls="bib-cloudhive" disabled title="BibTeX to be added">Bib</button>
-                <a class="publication-badge pdf-link" role="link" aria-disabled="true" title="PDF to be added">PDF</a>
-                <span class="publication-venue">Concurrency and Computation: Practice and Experience</span>
-              </div>
-              <pre class="bib-content" id="bib-cloudhive" hidden><code></code></pre></li>
-            <li class="publication" id="mcts-workflow"><h3><a href="https://ieeexplore.ieee.org/abstract/document/11245283" target="_blank" rel="noopener noreferrer">A Monte Carlo Tree Search-Based Algorithm for Workflow Scheduling</a></h3>
-              <div class="publication-meta">
-                <span class="publication-badge publication-year" title="Publication year to be added" aria-label="Publication year to be added">Year —</span>
-                <span class="publication-badge authorship-badge">Third author</span>
-                <button class="publication-badge bib-button" type="button" aria-expanded="false" aria-controls="bib-mcts-workflow" disabled title="BibTeX to be added">Bib</button>
-                <a class="publication-badge pdf-link" role="link" aria-disabled="true" title="PDF to be added">PDF</a>
-                <span class="publication-venue">IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)</span>
-              </div>
-              <pre class="bib-content" id="bib-mcts-workflow" hidden><code></code></pre></li>
-            <li class="publication" id="tollhelper"><h3><a href="https://ieeexplore.ieee.org/abstract/document/10885367" target="_blank" rel="noopener noreferrer">TollHelper: A Safe and Efficient Traffic Control Approach on Toll Plaza via Constrained Load Balancing</a></h3>
-              <div class="publication-meta">
-                <span class="publication-badge publication-year" title="Publication year to be added" aria-label="Publication year to be added">Year —</span>
-                <span class="publication-badge authorship-badge">First author</span>
-                <button class="publication-badge bib-button" type="button" aria-expanded="false" aria-controls="bib-tollhelper" disabled title="BibTeX to be added">Bib</button>
-                <a class="publication-badge pdf-link" role="link" aria-disabled="true" title="PDF to be added">PDF</a>
-                <span class="publication-venue">IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)</span>
-              </div>
-              <pre class="bib-content" id="bib-tollhelper" hidden><code></code></pre></li>
-          </ol>
+          <a class="archive-link" href="publications.html">View all publications <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <!-- BLOG:START -->
@@ -199,7 +144,7 @@
     <h3><a href="blog/understanding-multi-agent-research-frameworks-en.html">Understanding Multi-Agent AI Research Frameworks</a></h3>
     <p class="blog-subtitle">From Models and Harnesses to Workflows</p>
   </div>
-  <div class="blog-post-side">
+  <div class="blog-post-details">
     <time datetime="2026-11-27">27 Nov 2026</time>
     <div class="blog-languages">
       <a href="blog/understanding-multi-agent-research-frameworks-en.html" lang="en">English <span aria-hidden="true">↗</span></a>
@@ -208,7 +153,7 @@
   </div>
 </li>
 </ul>
-
+          <a class="archive-link" href="blog/index.html">View all posts <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <!-- BLOG:END -->
