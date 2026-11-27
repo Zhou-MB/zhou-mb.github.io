@@ -43,3 +43,24 @@ Teaching and supervision entries in `#teaching-list` use `data-sort-date="YYYY-M
 ## Publication badges
 
 Each paper displays year, Bib, and PDF badges before its venue. Fill `publicationResources` in `publications.js` with the verified year, BibTeX string, and a repository-relative PDF path. Until supplied, the year shows “Year —” and Bib/PDF controls are disabled. Bib opens the exact text inline (and closes on a second click). PDFs use the browser's download attribute; host them in this repository for reliable same-origin downloads. Keep resource keys matched to each publication's HTML ID.
+
+## Blog
+
+Blog source files live in `blog/` as paired `-en.md` and `-zh.md` articles.
+Edit `blog/posts.json` to register a post's slug, publication date, English title,
+subtitle, and short description. The date controls newest-first ordering; set it
+to the intended publication date before publishing.
+
+After editing the Markdown or metadata, run:
+
+```sh
+python3 -m pip install markdown-it-py
+python3 scripts/build_blog.py
+```
+
+The generator writes both language pages, the archive, the homepage's latest
+three entries, and sitemap URLs. “View all posts” appears only when there are
+more than three entries. Publish the generated HTML and `blog/blog.css` along
+with the updated homepage and sitemap. Readers need no Markdown library or
+client-side rendering; GitHub Pages serves ordinary static HTML. Edit Markdown
+rather than the generated article HTML.

@@ -1,0 +1,131 @@
+/* Shared by the homepage blog list and standalone articles. */
+.blog-list{list-style:none;margin:0;padding:0}
+.blog-post+.blog-post{margin-top:24px}
+.blog-post h3{font-size:19px;line-height:1.45;margin:0 0 4px;font-weight:600}
+.blog-post h3 a{text-decoration:none}
+.blog-post h3 a:hover{text-decoration:underline}
+.blog-post .blog-subtitle{color:var(--muted);font-style:italic;margin:0 0 8px}
+.blog-post .blog-description{max-width:760px;font-size:16px;margin:0 0 8px}
+.blog-languages{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.blog-archive-link{display:inline-block;margin-top:20px}
+.article-page{max-width:800px;margin:auto;padding:30px 40px 50px}
+.article-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;font-size:15px;margin-bottom:30px}
+.article-content{overflow-wrap:anywhere}
+.article-content h1{font-size:36px;line-height:1.25;margin:0 0 24px;letter-spacing:-.5px}
+.article-content h2{font-family:inherit;font-weight:600;font-size:25px;line-height:1.4;margin:36px 0 14px;scroll-margin-top:24px}
+.article-content h3{font-size:20px;line-height:1.5;margin:26px 0 12px}
+.article-content p,.article-content ul,.article-content ol{margin:0 0 18px}
+.article-content li+li{margin-top:8px}
+.article-content blockquote{margin:20px 0;padding:8px 18px;border-left:3px solid #b5c7d5;background:#f7f9fb}
+.article-content blockquote p:last-child{margin-bottom:0}
+.article-content hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.article-content pre{max-width:100%;overflow-x:auto;padding:18px;border:1px solid var(--line);border-radius:6px;background:#f5f8fa;font-size:14px;line-height:1.6;white-space:pre;overflow-wrap:normal}
+.article-content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.article-content :not(pre)>code{padding:2px 4px;background:#f0f3f6;border-radius:3px;font-size:.88em}
+.article-table{max-width:100%;overflow-x:auto;margin:20px 0}
+.article-content table{width:100%;min-width:560px;border-collapse:collapse;font-size:15px}
+.article-content th,.article-content td{padding:12px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.article-content th{background:#f5f8fa}
+.article-content img{max-width:100%;height:auto}
+.article-table:focus-visible,.article-content pre:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.article-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:700px){.header-inner nav{gap:18px;flex-wrap:wrap}.article-page{padding:24px}.article-content h1{font-size:29px}.article-content h2{font-size:23px}.article-content pre{padding:14px;font-size:13px}}
+
+/* A quiet visual identity for research notes. */
+.blog-post{display:flex;align-items:center;gap:28px;padding:24px 28px;border:1px solid #e0e8ef;border-radius:10px;background:var(--card-background);box-shadow:0 4px 16px #233c5210}
+.blog-post-copy{flex:1;min-width:0}
+.blog-post-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;font-size:12px;letter-spacing:.6px;color:#6a7d8e}
+.blog-post-meta>span{font-weight:600;text-transform:uppercase;color:#446984}
+.blog-motif{flex:none;width:110px;height:110px}
+.blog-post .blog-subtitle{margin:6px 0 16px}
+.blog-languages a{font-weight:500;text-decoration:none;border-bottom:1px solid #b8cad8;padding-bottom:2px}
+.blog-languages a:hover{border-color:var(--blue)}
+.blog-page{background:#f5f7fa}
+.article-page{max-width:1140px;padding:28px 32px 48px}
+.article-nav{margin-bottom:20px}
+.article-hero{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:32px 36px;margin-bottom:28px;border:1px solid #dae5ee;border-radius:12px;background:linear-gradient(115deg,#fff,#edf4fa)}
+.article-hero>div{min-width:0;max-width:800px}
+.article-hero h1{font-size:36px;line-height:1.25;letter-spacing:-.6px;margin:12px 0 18px}
+.article-kicker{margin:0;color:#557289;font-size:13px;letter-spacing:.5px}
+.article-hero time{color:#6a7d8e;font-size:13px}
+.article-hero .blog-motif{width:125px;height:125px}
+.article-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:28px}
+.article-layout.has-toc{grid-template-columns:170px minmax(0,1fr)}
+.article-sidebar{position:sticky;top:24px}
+.article-toc{padding:18px 0}
+.article-toc summary{font-size:14px;font-weight:600;color:#3c5a72;cursor:pointer;list-style:none}
+.article-toc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.article-toc summary::-webkit-details-marker{display:none}
+.toc-arrow{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid #d4dfe8;border-radius:8px;background:#edf2f7}
+.toc-arrow::before{content:'‹';font-size:24px;line-height:1}
+.article-toc:not([open]) .toc-arrow::before{content:'›'}
+.article-toc:not([open]) summary>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.article-layout.has-toc{transition:grid-template-columns .25s ease,gap .25s ease}
+.article-layout.has-toc:has(.article-toc:not([open])){grid-template-columns:36px minmax(0,1fr);gap:16px}
+.article-toc summary:focus-visible{outline:2px solid #5688ad;outline-offset:4px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.article-layout.has-toc{transition:none}}
+.article-toc ol{list-style:none;padding:0;margin:14px 0 0;border-left:1px solid #d4dfe8}
+.article-toc li{margin:0}
+.article-toc a{display:block;padding:8px 12px;color:#627486;font-size:13px;line-height:1.5;text-decoration:none;border-left:2px solid transparent;margin-left:-1px}
+.article-toc a:hover,.article-toc a:focus-visible{color:var(--blue);background:#eaf0f6;border-left-color:#5688ad}
+.article-content{min-width:0;padding:28px 32px;background:#fff;border:1px solid #e5eaf0;border-radius:10px;box-shadow:0 4px 20px #233c5206;line-height:1.8}
+.article-content>blockquote:first-child{margin-top:0}
+.article-content h2{border-top:1px solid #e7edf3;padding-top:26px;color:#264d6b}
+.article-content hr+h2{border-top:0;padding-top:0}
+.article-content blockquote{border-radius:0 6px 6px 0;background:#f1f6fa;border-left-color:#82a9c4}
+.article-content pre{border-color:#dae5ee;background:#f2f6fa}
+.article-content tbody tr:nth-child(even){background:#f8fafc}
+@media(max-width:900px){
+.article-layout.has-toc{grid-template-columns:150px minmax(0,1fr);gap:18px}
+.article-hero .blog-motif{width:85px;height:85px}
+}
+@media(max-width:600px){
+.article-layout.has-toc,.article-layout.has-toc:has(.article-toc:not([open])){grid-template-columns:32px minmax(0,1fr);gap:8px}
+.article-sidebar{z-index:2;top:12px}
+.article-toc{padding:0}
+.article-toc[open]{width:195px;padding:12px;background:#f5f7fa;border:1px solid #d4dfe8;border-radius:8px;box-shadow:4px 6px 20px #233c5220}
+.article-toc[open] nav{max-height:65vh;overflow:auto}
+}
+@media(max-width:600px){.blog-post{padding:18px;gap:12px;align-items:flex-start}.blog-post>.blog-motif{width:48px;height:48px}.blog-post h3{font-size:18px}.blog-post-meta{font-size:11px}.article-page{padding:20px 16px 36px}.article-hero{padding:22px;gap:12px}.article-hero h1{font-size:27px}.article-hero .blog-motif{display:none}.article-content{padding:22px 18px}.article-content h2{font-size:22px}.article-toc ol{grid-template-columns:1fr}.article-kicker{font-size:12px}.article-nav{font-size:14px}}
+
+/* Homepage cards pair the title with a compact reading area. */
+#blog .blog-post {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 20px;
+  padding-block: 16px;
+}
+#blog .blog-post h3 { font-size: 17px; }
+#blog .blog-subtitle {
+  margin: 4px 0 0;
+  font-size: 16px;
+}
+#blog .blog-languages { font-size: 13px; }
+.blog-post-side {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  padding-inline-start: 20px;
+  border-inline-start: 1px solid #dae5ee;
+}
+.blog-post-side time {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  #blog .blog-post {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 14px;
+  }
+  .blog-post-side {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    padding: 10px 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid #dae5ee;
+  }
+}

@@ -1,4 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zhou-mb.github.io/</loc></url>
+  <url>
+    <loc>https://zhou-mb.github.io/</loc>
+  </url>
+  <url>
+    <loc>https://zhou-mb.github.io/blog/index.html</loc>
+  </url>
+  <url>
+    <loc>https://zhou-mb.github.io/blog/understanding-multi-agent-research-frameworks-en.html</loc>
+  </url>
+  <url>
+    <loc>https://zhou-mb.github.io/blog/understanding-multi-agent-research-frameworks-zh.html</loc>
+  </url>
 </urlset>
