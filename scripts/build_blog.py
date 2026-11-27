@@ -49,6 +49,17 @@ def entries(items, prefix='', *, homepage=False):
     return f'<ul class="blog-list"{searchable}>\n' + '\n'.join(rows) + '\n</ul>'
 
 def archive_page(title, description, url, contents, *, root='', extra_styles=''):
+    links = [
+        ('About', 'index.html#about'),
+        ('News', 'news.html'),
+        ('Publications', 'publications.html'),
+        ('Blog', 'blog/index.html'),
+    ]
+    nav_links = []
+    for label, path in links:
+        current = ' aria-current="page"' if path == url else ''
+        nav_links.append(f'        <a href="{root}{path}"{current}>{label}</a>')
+    navigation = '\n'.join(nav_links)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -66,7 +77,7 @@ def archive_page(title, description, url, contents, *, root='', extra_styles='')
   <header class="site-header">
     <div class="header-inner">
       <nav aria-label="Main navigation">
-        <a href="{root}index.html"><span aria-hidden="true">←</span> Back to homepage</a>
+{navigation}
       </nav>
     </div>
   </header>
