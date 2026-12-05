@@ -2,6 +2,31 @@
 // Store PDFs in this site's repository (e.g. "papers/tollhelper.pdf") so the
 // download attribute works reliably. Acceptance dates are not publication years.
 const publicationResources = {
+  'pace-edge-blockchain': {
+    year: 2026, // Conference year shown on the card.
+    bib: `@InProceedings{10.1007/978-981-92-8606-5_23,
+author="Zhou, Mengbing
+and Wang, Yang
+and Li, Ye
+and Zhao, Zhiming",
+editor="De Paoli, Flavio
+and Ortiz, Guadalupe
+and Sun, Chang-ai
+and Brabra, Hayet
+and Degeler, Victoria
+and Aiello, Marco
+and Poniszewska-Maranda, Aneta",
+title="Pace: Provable Energy-Aware Configuration for Edge Blockchain Services",
+booktitle="Service-Oriented Computing",
+year="2027",
+publisher="Springer Nature Singapore",
+address="Singapore",
+pages="317--331",
+abstract="Hybrid blockchain services are increasingly relevant to edge digital-twin and IoT applications, where distributed data flows must be coordinated under resource constraints. These services expose configurable execution policies with different latency--energy trade-offs. We study the Energy-Constrained Hybrid Blockchain-Service Configuration (ECHC) problem: selecting a window-level processing profile and allocating transaction types across latency-oriented and energy-efficient service modes under a global energy budget. Measurements on a five-VM Hyperledger Fabric/SmartBFT testbed motivate the model and provide empirical time--energy statistics. Algorithmically, the fixed-profile allocation subproblem has a bounded-knapsack-like incremental-upgrade structure, while full ECHC requires profile-aware reformulation and guarantee lifting. We prove weak NP-hardness, develop an exact dynamic programming baseline, and propose Pace, a pseudopolynomial-time approximation scheme with a controllable quality--efficiency trade-off; under an additional condition, Pace becomes a fully polynomial-time approximation scheme. Experiments with model-based workloads and closed-loop Fabric validation show near-optimal solution quality, better scalability than exact solving, and executable configurations in a distributed blockchain-service deployment.",
+isbn="978-981-92-8606-5"
+}`,
+    pdf: 'pdf/PACE Provable Energy-Aware Configuration for Edge Blockchain Services.pdf',
+  },
   'decentralized-digital-twins': {"year": 2026, "bib": "@INPROCEEDINGS{11659325,\n  author={Zhou, Mengbing and Zhao, Zhiming},\n  booktitle={2026 22nd International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT)},\n  title={(POSTER) Multi-Agent Framework for Decentralized Digital Twins},\n  year={2026},\n  volume={},\n  number={},\n  pages={331-333},\n  keywords={Internet of Things;Schedules;Timing;Scheduling;Digital twins;Printing;Digital Twin;Multi-Agent Systems;Decentralized Architecture;Function-as-a-Service;Task Offloading},\n  doi={10.1109/DCOSS-IoT69657.2026.00055}}", "pdf": "pdf/POSTER_Multi-Agent_Framework_for_Decentralized_Digital_Twins.pdf"},
   'multi-agent-faas': {"year": 2026, "bib": "@INPROCEEDINGS{11651941,\n  author={Lei, Yitao and Zhou, Mengbing and Daniëlse, Paul and Zhao, Zhiming},\n  booktitle={2026 IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW)},\n  title={Multi-Agent Based Time Critical FaaS Scheduling in Edge-Cloud Continuum},\n  year={2026},\n  volume={},\n  number={},\n  pages={498-505},\n  keywords={Architecture;Computer architecture;Schedules;Scheduling;Tail;Timing;Clouds;Quality of service;Printing;Modeling;Serverless Computing;Edge–Cloud Continuum;Multi-Agent Scheduling;Architecture Evolution},\n  doi={10.1109/IPDPSW71298.2026.00085}}", "pdf": "pdf/Multi-Agent_Based_Time_Critical_FaaS_Scheduling_in_Edge-Cloud_Continuum.pdf"},
   'tollhelper': {"year": 2024, "bib": "@INPROCEEDINGS{10885367,\n  author={Zhou, Mengbing and Zhao, Bocong and Xu, Minxian and Dai, Hao and Wang, Yang},\n  booktitle={2024 IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)}, \n  title={TollHelper: A Safe and Efficient Traffic Control Approach on Toll Plaza via Constrained Load Balancing}, \n  year={2024},\n  volume={},\n  number={},\n  pages={378-385},\n  keywords={Heuristic algorithms;Transportation;Traffic control;Load management;Dynamic scheduling;Hazards;Resource management;Surges;Traffic congestion;Standards;toll plaza;heterogeneous efficiency;load balancing;batch scheduling;safety},\n  doi={10.1109/ISPA63168.2024.00055}}", "pdf": "pdf/TollHelper_A_Safe_and_Efficient_Traffic_Control_Approach_on_Toll_Plaza_via_Constrained_Load_Balancing.pdf"},
