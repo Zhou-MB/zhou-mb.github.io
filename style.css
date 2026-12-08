@@ -11,6 +11,11 @@
 .role{font-size:17px}.role .institution-link{display:inline;font-size:inherit}.portrait .contact-link{font-size:17px;font-weight:600}
 @media(max-width:700px){.role{font-size:16px}.portrait .contact-link{font-size:16px}}
 
+#about .lead { font-size: 16px; line-height: 1.55; }
+@media (min-width: 701px) {
+  #about h1 { font-size: 38px; }
+}
+
 .news-list li[hidden]{display:none}.news-toggle{margin-top:4px;padding:4px 0;border:0;background:none;color:var(--blue);font:inherit;font-size:16px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.news-toggle:hover{color:#102f48}.news-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
 @media(max-width:440px){.portrait{width:130px}}
 
