@@ -13,8 +13,8 @@
   <meta property="og:image" content="https://zhou-mb.github.io/figures/mengbing.jpg">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=94c8212b11">
-  <link rel="stylesheet" href="blog/blog.css?v=213d13aad1">
+  <link rel="stylesheet" href="style.css?v=652042f38c">
+  <link rel="stylesheet" href="blog/blog.css?v=f871f10ef7">
   <script src="news.js?v=5a8dc301d3" defer></script>
   <script src="publications.js?v=7d5d7165fa" defer></script>
   <script type="application/ld+json">
@@ -39,7 +39,7 @@
   <header class="site-header">
     <div class="header-inner">
       <nav aria-label="Main navigation">
-        <a href="#">About</a>
+        <a href="#" aria-current="page">About</a>
         <a href="news.html">News</a>
         <a href="publications.html">Publications</a>
         <a href="blog/index.html">Blog</a>
@@ -48,15 +48,25 @@
   </header>
   <main id="main" class="page">
     <section id="about" class="intro" aria-labelledby="name">
-      <figure class="portrait"><img src="figures/mengbing.jpg" alt="Mengbing Zhou standing in front of a waterfall" width="1080" height="1440" fetchpriority="high"><figcaption><a class="contact-link" href="mailto:m.zhou2@uva.nl">m.zhou2@uva.nl</a></figcaption></figure>
-      <div class="intro-copy">
-        <h1 id="name">Mengbing Zhou <span lang="zh-CN">（周梦兵）</span></h1>
-        <p class="role">PhD Candidate<span aria-hidden="true"> · </span><span class="institution-link">University of Amsterdam</span></p>
-      </div>
-      <div class="section-body about-body">
+      <div class="profile">
+        <div class="intro-copy">
+          <h1 id="name">Mengbing Zhou <span lang="zh-CN">（周梦兵）</span></h1>
+          <p class="role">PhD Candidate<span aria-hidden="true"> · </span><span class="institution-link">University of Amsterdam</span></p>
+        </div>
+        <figure class="portrait"><img src="figures/mengbing.jpg" alt="Mengbing Zhou standing in front of a waterfall" width="1080" height="1440" fetchpriority="high"><figcaption><a class="contact-link" href="mailto:m.zhou2@uva.nl">m.zhou2@uva.nl</a></figcaption></figure>
+        <div class="profile-summary">
           <p class="lead">Mengbing Zhou is currently a Ph.D. candidate in the <a href="https://mns-research.nl/" target="_blank" rel="noopener noreferrer">Multiscale Networked Systems (MNS) group</a> at the University of Amsterdam (UvA), under the supervision of <a href="https://staff.fnwi.uva.nl/z.zhao/" target="_blank" rel="noopener noreferrer">Dr. Zhiming Zhao</a> and <a href="https://www.uva.nl/profiel/b/e/a.s.z.belloum/a.s.z.belloum.html" target="_blank" rel="noopener noreferrer">Dr. Adam Belloum</a>. His Ph.D. position is funded by the Dutch Research Council (NWO) as part of the <a href="https://lter-life.nl/en" target="_blank" rel="noopener noreferrer">LTER-LIFE project</a>. He received his Master's degree from the University of Chinese Academy of Sciences (UCAS), where he worked with <a href="https://airi.suat-sz.edu.cn/info/1134/1355.htm" target="_blank" rel="noopener noreferrer">Dr. Yang Wang</a> and <a href="https://people.ucas.edu.cn/~minxian" target="_blank" rel="noopener noreferrer">Dr. Minxian Xu</a>, and his Bachelor's degree from South China University of Technology (SCUT).</p>
           <p class="lead">His research focuses on <strong>distributed digital twin systems</strong>, <strong>time-critical scheduling and optimization</strong>, and <strong>AI-driven algorithm design</strong>.</p>
-          <p><a href="#research-video"><span aria-hidden="true">▷</span> Watch research overview · 3:38</a></p>
+          <a class="overview-link" href="#research-video">
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+              <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 6.2 14 10 8 13.8Z"/>
+            </svg>
+            Watch research overview <span>3:38</span>
+          </a>
+        </div>
+      </div>
+      <div class="section-body about-body">
           <h3 class="subheading">Education</h3>
           <div class="education-layout">
           <ul class="education-list">
@@ -65,18 +75,34 @@
             <li><div class="education-details"><div class="education-school"><strong>South China University of Technology</strong> <span class="entry-date">(Sep 2018 – Jun 2022)</span></div><span>Bachelor’s studies · Information and Computing Science</span><span class="muted">School of Mathematics</span></div></li>
           </ul>
             <figure class="paper-mascot" aria-hidden="true">
-              <svg viewBox="0 0 120 92" width="120" height="92" fill="none" stroke="#52738a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="60" cy="83" rx="38" ry="3" fill="#eaf0f4" stroke="none"/>
-                <g transform="rotate(-6 60 50)">
-                  <rect x="27" y="23" width="65" height="54" rx="4" fill="#dbe6ed"/>
-                  <rect x="24" y="19" width="65" height="54" rx="4" fill="#eef3f6"/>
-                  <path d="M24 14h48l13 13v39a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" fill="#fffdf7"/>
-                  <path d="M72 15v12h12M30 23h25m-25 5h15" stroke="#b4c5cd"/>
-                  <circle cx="41" cy="44" r="9"/><circle cx="65" cy="44" r="9"/>
-                  <path d="M50 43q3-3 6 0m-25-2-8-3m51 3 8-3"/>
-                  <path d="M39 45q2-4 4 0m20 0q2-4 4 0m-15 9q5 7 11 0"/>
+              <svg viewBox="0 0 136 104" width="136" height="104" fill="none" stroke="#416782" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="65" cy="94" rx="43" ry="3" fill="#e5eef4" stroke="none"/>
+                <g fill="#ecc578" stroke="none">
+                  <path d="M17 25q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8Z"/>
+                  <path d="M97 5q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6Z"/>
+                  <circle cx="10" cy="21" r="1.6"/>
                 </g>
-                <path d="m94 10 1.5 4.5L100 16l-4.5 1.5L94 22l-1.5-4.5L88 16l4.5-1.5Z" fill="#eacb91" stroke="none"/>
+                <path d="M97 63q12 4 17-13" stroke-width="2.4"/>
+                <g class="mascot-wave">
+                  <path d="M109 51c-2-2-6-7-4-9 1-1 3-1 5 2l-1-8c0-3 4-4 5-1l1 5 1-7c1-3 5-2 5 1l-1 7 2-3c2-3 5-1 4 2l-3 8q-4 10-14 3Z" fill="#fffdf7"/>
+                  <path d="M110 44q5 0 5 4" stroke-width="1.4"/>
+                  <path d="M104 35l-3-4m9-3-1-5m9 3 2-4" stroke="#d9a854"/>
+                </g>
+                <g transform="rotate(-6 63 53)">
+                  <rect x="35" y="27" width="65" height="61" rx="5" fill="#bed6e6"/>
+                  <rect x="31" y="23" width="65" height="61" rx="5" fill="#e3eff6"/>
+                  <path d="M32 18h45l15 15v41q0 5-5 5H32q-5 0-5-5V23q0-5 5-5Z" fill="#fffdf7"/>
+                  <path d="M77 18v11q0 4 4 4h11Z" fill="#dbeaf3"/>
+                  <path d="M36 27h25m-25 5h16" stroke="#a2bccd"/>
+                  <g stroke="#274f70" stroke-width="2.2">
+                    <circle cx="46" cy="50" r="10.5" fill="#f3f9ff"/>
+                    <circle cx="74" cy="50" r="10.5" fill="#f3f9ff"/>
+                    <path d="M56.5 49q3.5-3 7 0M35.5 47l-8-3m57 3 7-3"/>
+                    <path d="M43 51q3-6 6 0m22 0q3-6 6 0M55 63q5 8 10 0"/>
+                  </g>
+                  <path d="M39 63h5m32 0h5" stroke="#efb598" stroke-width="3.5"/>
+                  <path d="M27 58c-9 0-12 11-4 15 4 2 10 0 10-5 0-2-1-3-3-3 4-3 1-7-3-7Z" fill="#fffdf7"/>
+                </g>
               </svg>
               <figcaption>Glad you’re here!</figcaption>
             </figure>
@@ -108,10 +134,9 @@
         </div>
       </section>
       <section id="publications" class="content-section" aria-labelledby="publications-heading">
-        <div class="section-label"><h2 id="publications-heading">Publications</h2></div>
+        <div class="section-label" id="selected-publications-heading"><h2 id="publications-heading" class="selected-publications-title">Selected Publications <span class="selected-star" aria-hidden="true">☆</span></h2></div>
         <div class="section-body">
           <!-- Titles, venues, author positions, and links from the CV. Add full citations when available. -->
-          <h3 class="subheading selected-publications-title" id="selected-publications-heading">Selected Publications <span class="selected-star" aria-hidden="true">☆</span></h3>
           <ol class="publication-list" aria-labelledby="selected-publications-heading" data-preview-size="5">
             <li class="publication" id="pace-edge-blockchain">
               <h3><a href="pdf/PACE%20Provable%20Energy-Aware%20Configuration%20for%20Edge%20Blockchain%20Services.pdf" target="_blank" rel="noopener noreferrer">PACE: Provable Energy-Aware Configuration for Edge Blockchain Services</a></h3>

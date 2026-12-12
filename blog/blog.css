@@ -1,9 +1,6 @@
 /* Shared by the homepage blog list and standalone articles. */
 .blog-list{list-style:none;margin:0;padding:0}
 .blog-post:not([hidden]) ~ .blog-post:not([hidden]){margin-top:24px}
-.blog-post :is(h2,h3){font-family:inherit;font-size:19px;line-height:1.45;margin:0 0 4px;font-weight:600}
-.blog-post :is(h2,h3) a{text-decoration:none}
-.blog-post :is(h2,h3) a:hover{text-decoration:underline}
 .blog-post .blog-subtitle{color:var(--muted);font-style:italic;margin:0 0 8px}
 .blog-post .blog-description{max-width:760px;font-size:16px;margin:0 0 8px}
 .blog-languages{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
@@ -31,7 +28,7 @@
 @media(max-width:700px){.article-page{padding:24px}.article-content h1{font-size:29px}.article-content h2{font-size:23px}.article-content pre{padding:14px;font-size:13px}}
 
 /* A quiet visual identity for research notes. */
-.blog-post{display:flex;align-items:center;gap:28px;padding:24px 28px;border:1px solid #e0e8ef;border-radius:10px;background:var(--card-background);box-shadow:0 4px 16px #233c5210}
+.blog-post{display:flex;align-items:center;gap:28px}
 .blog-post-copy{flex:1;min-width:0}
 .blog-post-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;font-size:12px;letter-spacing:.6px;color:#6a7d8e}
 .blog-post-meta>span{font-weight:600;text-transform:uppercase;color:#446984}
@@ -85,14 +82,14 @@
 .article-toc[open]{width:195px;padding:12px;background:#f5f7fa;border:1px solid #d4dfe8;border-radius:8px;box-shadow:4px 6px 20px #233c5220}
 .article-toc[open] nav{max-height:65vh;overflow:auto}
 }
-@media(max-width:600px){.blog-post{padding:18px;gap:12px;align-items:flex-start}.blog-post>.blog-motif{width:48px;height:48px}.blog-post :is(h2,h3){font-size:18px}.blog-post-meta{font-size:11px}.article-page{padding:20px 16px 36px}.article-hero{padding:22px;gap:12px}.article-hero h1{font-size:27px}.article-hero .blog-motif{display:none}.article-content{padding:22px 18px}.article-content h2{font-size:22px}.article-toc ol{grid-template-columns:1fr}.article-kicker{font-size:12px}.article-nav{font-size:14px}}
+@media(max-width:600px){.blog-post{padding:18px;gap:12px;align-items:flex-start}.blog-post>.blog-motif{width:48px;height:48px}.blog-post-meta{font-size:11px}.article-page{padding:20px 16px 36px}.article-hero{padding:22px;gap:12px}.article-hero h1{font-size:27px}.article-hero .blog-motif{display:none}.article-content{padding:22px 18px}.article-content h2{font-size:22px}.article-toc ol{grid-template-columns:1fr}.article-kicker{font-size:12px}.article-nav{font-size:14px}}
 
 /* Homepage cards place article details below the titles. */
 #blog .blog-post {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 7px;
-  padding-block: 16px;
+  padding: var(--card-padding);
 }
 #blog .blog-post-copy {
   display: flex;
@@ -101,7 +98,6 @@
   gap: 2px 14px;
   overflow-wrap: anywhere;
 }
-#blog .blog-post h3 { margin: 0; font-size: 17px; }
 #blog .blog-subtitle {
   margin: 0;
   font-size: 16px;
