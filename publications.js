@@ -49,6 +49,9 @@ for (const [id, resource] of Object.entries(publicationResources)) {
   if (resource.bib.trim()) {
     const button = paper.querySelector('.bib-button');
     const panel = paper.querySelector('.bib-content');
+    panel.tabIndex = 0;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-label', 'BibTeX for ' + paper.querySelector('h3').textContent.trim());
     panel.querySelector('code').textContent = resource.bib;
     button.disabled = false;
     button.title = 'Show BibTeX';

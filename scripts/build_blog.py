@@ -27,23 +27,16 @@ def entries(items, prefix='', *, homepage=False):
       <a href="{url}-en.html" lang="en">English <span aria-hidden="true">↗</span></a>
       <a href="{url}-zh.html" lang="zh-CN">中文 <span aria-hidden="true">↗</span></a>
     </div>'''
-        if homepage:
-            meta = ''
-            below_subtitle = ''
-            card_extra = f'''<div class="blog-post-details">
+        artwork = '' if homepage else motif()
+        rows.append(f'''<li class="blog-post">
+  <div class="blog-post-copy">
+    <{heading_tag}><a href="{url}-en.html">{esc(p['title'])}</a></{heading_tag}>
+    <p class="blog-subtitle">{esc(p['subtitle'])}</p>
+  </div>
+  <div class="blog-post-details">
     {stamp}
     {languages}
-  </div>'''
-        else:
-            meta = f'\n    <div class="blog-post-meta"><span>Research notes</span>{stamp}</div>'
-            below_subtitle = languages
-            card_extra = motif()
-        rows.append(f'''<li class="blog-post">
-  <div class="blog-post-copy">{meta}
-    <{heading_tag}><a href="{url}-en.html">{esc(p['title'])}</a></{heading_tag}>
-    <p class="blog-subtitle">{esc(p['subtitle'])}</p>{below_subtitle}
-  </div>
-  {card_extra}
+  </div>{artwork}
 </li>''')
     searchable = '' if homepage else ' data-search-list'
     return f'<ul class="blog-list"{searchable}>\n' + '\n'.join(rows) + '\n</ul>'
@@ -122,7 +115,7 @@ def page(title, desc, lang, url, content, switch='', alternates='', published=''
     toc = ''
     if headings:
         label = '文章目录' if lang == 'zh-CN' else 'On this page'
-        toc = f'<aside class="article-sidebar"><details class="article-toc" open><summary title="{label}"><span>{label}</span><span class="toc-arrow" aria-hidden="true"></span></summary><nav aria-label="{label}"><ol>{"".join(headings)}</ol></nav></details></aside>'
+        toc = f'<aside class="article-sidebar"><details class="article-toc"><summary title="{label}"><span>{label}</span><span class="toc-arrow" aria-hidden="true"></span></summary><nav aria-label="{label}"><ol>{"".join(headings)}</ol></nav></details></aside>'
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -136,6 +129,7 @@ def page(title, desc, lang, url, content, switch='', alternates='', published=''
 <link rel="icon" href="../favicon.svg?v={version('favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css?v={version('style.css')}">
 <link rel="stylesheet" href="blog.css?v={version('blog/blog.css')}">
+<script src="article-toc.js?v={version('blog/article-toc.js')}" defer></script>
 </head>
 <body class="blog-page">
 <a class="skip-link" href="#main">{'跳至正文' if lang == 'zh-CN' else 'Skip to content'}</a>
@@ -143,7 +137,7 @@ def page(title, desc, lang, url, content, switch='', alternates='', published=''
 <nav class="article-nav" aria-label="{'文章导航' if lang == 'zh-CN' else 'Article navigation'}">{back_link}{switch}</nav>
 {hero}
 <div class="article-layout{' has-toc' if toc else ''}">{toc}<article class="article-content">{content}</article></div>
-<div class="article-bottom">{back_link}</div>
+<nav class="article-nav article-bottom" aria-label="{'页尾导航' if lang == 'zh-CN' else 'End of article'}">{back_link}<a href="#">{'返回顶部' if lang == 'zh-CN' else 'Back to top'} <span aria-hidden="true">↑</span></a></nav>
 </main>
 <footer class="site-footer"><div><span>© 2026 Mengbing Zhou</span></div></footer>
 </body></html>
