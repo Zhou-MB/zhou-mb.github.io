@@ -61,7 +61,7 @@ def archive_page(title, description, url, contents, *, root='', extra_styles='')
   <title>{title} | Mengbing Zhou</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{BASE}{url}">
-  <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{root}favicon.svg?v={version('favicon.svg')}" type="image/svg+xml">
   <link rel="stylesheet" href="{root}style.css?v={version('style.css')}">
 {extra_styles}  <script src="{root}archive-search.js?v={version('archive-search.js')}" defer></script>
 </head>

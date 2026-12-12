@@ -137,13 +137,6 @@ strong { font-weight: 600; }
   font-size: 15px;
   font-weight: 500;
 }
-.overview-link span {
-  padding-left: 9px;
-  border-left: 1px solid #c1d5e1;
-  color: #506d82;
-  font-size: 14px;
-  line-height: 1.1;
-}
 .overview-link:hover { background: #e1eef6; }
 
 /* Academic background */
