@@ -121,13 +121,13 @@ strong { font-weight: 600; }
   grid-template-columns: 20px auto;
   align-items: center;
   gap: 8px;
-  min-height: 34px;
+  min-height: 28px;
   color: #374e63;
-  font-size: 15px;
+  font-size: 14px;
   text-decoration: none;
 }
 .profile-aside .contact-link {
-  margin-top: 6px;
+  margin-top: 4px;
   white-space: nowrap;
 }
 .profile-aside svg { justify-self: center; }
@@ -396,11 +396,12 @@ body:has(.archive-page) {
   .profile { grid-template-columns: minmax(0, 1fr) clamp(114px, 30vw, 140px); gap: 9px 12px; align-items: center; }
   .profile-aside { display: contents; }
   .portrait { grid-area: 1 / 2; }
-  .profile-aside a { display: flex; font-size: 14px; }
+  .profile-aside a { display: flex; font-size: 13px; }
   .profile-aside .contact-link {
     justify-content: center;
     gap: 4px;
-    margin-top: 3px;
+    min-height: 34px;
+    margin-top: 0;
   }
   .contact-link svg { flex: none; width: 15px; }
   .profile-links {
@@ -440,7 +441,7 @@ body:has(.archive-page) {
 @media (max-width: 370px) {
   .publication-badge { padding-inline: 5px; }
   #name { font-size: clamp(22px, 6.9vw, 25px); }
-  .profile-aside a { font-size: 13px; gap: 4px; }
+  .profile-aside a { gap: 4px; }
   .profile { grid-template-columns: minmax(0, 1fr) 108px; gap: 16px 8px; }
   .profile-links svg { width: 15px; }
   .overview-link { font-size: 14px; gap: 6px; padding-inline: 8px; }
