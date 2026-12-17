@@ -106,7 +106,8 @@ strong { font-weight: 600; }
 .role { font-size: 17px; color: var(--blue); font-weight: 500; margin: 6px 0 0; }
 .role [aria-hidden] { margin-inline: 3px; color: #89a0b0; }
 .institution-link { font-weight: 400; color: #465e73; }
-.portrait { grid-area: 1 / 2 / 3; margin: 23px 0 0; text-align: center; }
+.profile-aside { grid-area: 1 / 2 / 3; margin-top: 23px; }
+.portrait { margin: 0; }
 .portrait img {
   display: block;
   width: 100%;
@@ -115,15 +116,24 @@ strong { font-weight: 600; }
   object-fit: cover;
   object-position: 50% 87%;
 }
-.contact-link {
-  display: inline-block;
-  margin-top: 9px;
-  font-size: 17px;
-  font-weight: 600;
+.profile-aside a {
+  display: grid;
+  grid-template-columns: 20px auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  color: #374e63;
+  font-size: 15px;
   text-decoration: none;
-  overflow-wrap: anywhere;
 }
-.contact-link:hover { text-decoration: underline; }
+.profile-aside .contact-link {
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.profile-aside svg { justify-self: center; }
+.profile-links .orcid svg { color: #779b26; }
+.profile-links .linkedin svg { color: #0a66c2; }
+.profile-aside a:is(:hover, :focus-visible) { color: var(--blue); text-decoration: underline; }
 .lead { font-size: 16px; line-height: 1.55; margin: 0 0 12px; text-wrap: pretty; }
 .lead strong { color: var(--heading); }
 .overview-link {
@@ -163,7 +173,14 @@ strong { font-weight: 600; }
   background: #7697af;
   border-radius: 50%;
 }
-.education-list li:not(:last-child) { padding-bottom: 13px; }
+.education-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  font-size: 15px;
+}
+.education-list li:not(:last-child) { padding-bottom: 10px; }
 .education-list li:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -185,9 +202,17 @@ strong { font-weight: 600; }
   box-shadow: 0 0 0 3px white;
 }
 .education-list li:first-child::before { background: var(--blue); border-color: var(--blue); }
-.education-details > span { display: block; }
+.education-school { letter-spacing: -.1px; }
+.education-details { text-wrap: pretty; }
+.education-details .muted { font-size: 14px; }
+.education-list abbr { text-decoration: none; }
+@media (min-width: 1024px) and (max-width: 1054px) {
+  .education-list li { font-size: 14px; }
+}
+@media (max-width: 1023px) {
+  .education-details { flex-basis: 100%; }
+}
 .entry-date { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.education-school .entry-date { margin-left: 4px; }
 .teaching-list li + li { margin-top: 9px; }
 
 /* Homepage sections and news */
@@ -368,9 +393,27 @@ body:has(.archive-page) {
   .intro, .content-section, .archive-page { padding-block: 22px; }
   .archive-page { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   h1 { font-size: 34px; }
-  .profile { grid-template-columns: minmax(0, 1fr) clamp(114px, 30vw, 140px); gap: 18px 12px; align-items: center; }
-  .portrait { grid-row: 1; margin: 0; }
-  .contact-link { font-size: 14px; margin-top: 5px; }
+  .profile { grid-template-columns: minmax(0, 1fr) clamp(114px, 30vw, 140px); gap: 9px 12px; align-items: center; }
+  .profile-aside { display: contents; }
+  .portrait { grid-area: 1 / 2; }
+  .profile-aside a { display: flex; font-size: 14px; }
+  .profile-aside .contact-link {
+    justify-content: center;
+    gap: 4px;
+    margin-top: 3px;
+  }
+  .contact-link svg { flex: none; width: 15px; }
+  .profile-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 10px;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .profile-links a { gap: 5px; min-height: 40px; }
   .profile-summary { grid-column: 1 / -1; }
   .role { font-size: 16px; }
   .research-video { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -391,15 +434,15 @@ body:has(.archive-page) {
   .news-list { gap: 16px; }
   .news-list li { grid-template-columns: 1fr; gap: 3px; }
   .news-list time { padding: 0; }
-  .education-school .entry-date { margin-left: 0; }
   .section-label { margin-bottom: 13px; }
   .publication-meta { gap: 6px; }
 }
 @media (max-width: 370px) {
   .publication-badge { padding-inline: 5px; }
   #name { font-size: clamp(22px, 6.9vw, 25px); }
-  .contact-link { font-size: 13px; }
+  .profile-aside a { font-size: 13px; gap: 4px; }
   .profile { grid-template-columns: minmax(0, 1fr) 108px; gap: 16px 8px; }
+  .profile-links svg { width: 15px; }
   .overview-link { font-size: 14px; gap: 6px; padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: no-preference) {
